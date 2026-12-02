@@ -1,0 +1,58 @@
+# Default configuration for T-3DPS
+
+seed: 42
+device: cuda
+
+data:
+  dataset: cuhk_pedes_3d      # cuhk_pedes_3d | icfg_pedes_3d | rstpreid_3d
+  recon_tier: pifuhd          # hmr | pifuhd
+  data_root: /path/to/CUHK-PEDES-3D
+  num_points: 2048            # Sampling density: 1024 | 2048 (optimal) | 4096 | 8192
+  raw_points: 8192            # Archival mesh sampling density
+  sampling_method: fps        # fps | random
+  image_size: 224
+  max_text_len: 77
+  num_workers: 4
+  aug_scale_range: [0.9, 1.1]
+  aug_rot_deg: 15.0
+  aug_jitter_std: 0.01
+  aug_jitter_clip: 0.03
+
+model:
+  embed_dim: 256              # Shared semantic-geometric embedding space d = 256
+  point_backbone: t3dps       # t3dps | pointnet2 | pointmlp | pointtransformer
+  image_backbone: vit         # vit (default, train-only) | resnet50 (ablation)
+  text_backbone: bert         # bert (default) | bilstm (ablation)
+  bert_model_name: bert-base-uncased
+  pretrained: true
+  dgc_k: 16                   # Dynamic Graph Convolution k-NN
+  msgf_scales: [8, 16, 32]    # Multi-scale k-NN grouping scales
+  point_hidden_dim: 256
+  se_reduction: 8
+  num_cross_tokens: 64        # Compact 3D geometric token count for cross-modal attention
+  cross_num_heads: 4
+  use_msgf: true
+  use_nlsc: true
+  use_cross_modal: true
+  dropout: 0.1
+
+loss:
+  lambda_con: 1.0
+  lambda_tri: 1.0
+  lambda_id: 1.0
+  lambda_fusion_id: 0.5       # Auxiliary identity supervision on training-only cross-modal fusion
+  temperature: 0.07
+  triplet_margin: 0.3
+
+train:
+  optimizer: adam
+  lr: 5.0e-5
+  min_lr: 1.0e-6
+  weight_decay: 1.0e-4
+  batch_size: 64
+  epochs: 1000
+  grad_clip: 1.0
+
+eval:
+  batch_size: 64
+  ranks: [1, 5, 10]
