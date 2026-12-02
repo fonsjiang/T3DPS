@@ -12,7 +12,7 @@ Official PyTorch implementation of **Text-based Three-dimensional Geometric Pers
 
 ## Highlights
 - Pioneering integration of textual descriptions with synthesized 3D geometric pedestrian data for text-based person re-identification.
-- Geometry-aware 3D encoder cascading **Dynamic Graph Convolution (DGC)**, **Non-Local Spatial Context (NLSC)**, **Multi-Scale Geometric Feature (MSGF)** grouping ($k \in \lbrace 8, 16, 32 \rbrace$), and **Channel Refinement & Feature Fusion (CRFF)** via shared Squeeze-and-Excitation.
+- Geometry-aware 3D encoder cascading **Dynamic Graph Convolution (DGC)**, **Non-Local Spatial Context (NLSC)**, **Multi-Scale Geometric Feature (MSGF)** grouping, and **Channel Refinement & Feature Fusion (CRFF)** via shared Squeeze-and-Excitation.
 - Training-only auxiliary single-view **ViT** branch and pairwise **Cross-Modal Encoder** that are removed at test time, enabling decoupled offline 3D gallery indexing and fast (~100 ms) online text-to-3D cosine similarity search.
 - Extensive benchmarks across **CUHK-PEDES-3D**, **ICFG-PEDES-3D**, and **RSTPReid-3D** under both parametric **HMR** and high-fidelity **PIFuHD** reconstruction tiers, including zero-shot cross-dataset transfer.
 
@@ -52,13 +52,13 @@ T3DPS/
 │   └── transforms_3d.py          # Unit-sphere norm, FPS/uniform sampling, 3D augmentations
 ├── losses/
 │   ├── __init__.py
-│   └── t3dps_losses.py           # Tri-modal Symmetric InfoNCE + Triplet (m=0.3) + 3-Branch ID
+│   └── t3dps_losses.py           # Tri-modal Symmetric InfoNCE + Triplet + 3-Branch ID
 ├── models/
 │   ├── __init__.py
 │   ├── baselines_3d.py           # Controlled 3D baselines: PointNet++, PointMLP, PointTransformer
 │   ├── cross_modal.py            # Training-only pairwise Cross-Attention + Self-Attention + FFN
 │   ├── image_encoder.py          # Training-only ViT single-view anchor (and ResNet-50 ablation)
-│   ├── point_encoder.py          # DGC + NLSC + MSGF (k=8,16,32) + CRFF (Shared SE)
+│   ├── point_encoder.py          # DGC + NLSC + MSGF + CRFF (Shared SE)
 │   ├── t3dps.py                  # Full tri-modal model with decoupled text-to-3D inference API
 │   └── text_encoder.py           # BERT-base description encoder (and BiLSTM ablation)
 ├── scripts/
@@ -111,7 +111,6 @@ python train.py \
   --dataset cuhk_pedes_3d \
   --recon_tier pifuhd \
   --data_root /path/to/CUHK-PEDES-3D \
-  --num_points 2048 \
   --output_dir outputs/cuhk_pifuhd_t3dps
 ```
 
@@ -149,21 +148,6 @@ python train.py --no_align_loss --dummy --epochs 2
 python train.py --text_backbone bilstm --dummy --epochs 2
 python train.py --image_backbone resnet50 --dummy --epochs 2
 ```
-
----
-
-## Default Hyperparameters
-
-| Parameter | Value |
-| :--- | :--- |
-| Shared Embedding Dimension ($d$) | `256` |
-| Input Point Cloud | $\mathbb{R}^6$ (`xyzrgb`), unit sphere, `8192` archival / `2048` optimal |
-| Multi-Scale $k$-NN (MSGF) | `k in {8, 16, 32}` |
-| Auxiliary Image / Text Backbones | ViT-B/16 (train-only) / BERT-base |
-| Objectives | $\lambda_{\mathrm{con}}\mathcal{L}_{\mathrm{con}} + \lambda_{\mathrm{tri}}\mathcal{L}_{\mathrm{tri}}\,(m=0.3) + \lambda_{\mathrm{id}}\mathcal{L}_{\mathrm{id}}$ |
-| Optimiser & Schedule | Adam, cosine-annealed `lr = 5e-5` |
-| Batch Size / Epochs | `64` / `1000` |
-| 3D Augmentations | Random scaling, 3D rotation, Gaussian coordinate jitter |
 
 ---
 
