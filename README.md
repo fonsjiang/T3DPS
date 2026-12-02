@@ -6,13 +6,13 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-green)](#license)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue)](#installation)
 
-Official PyTorch implementation of **Text-based Three-dimensional Geometric Person Retrieval** (*Engineering Applications of Artificial Intelligence*, vol. 171, art. 114224, 2026).
+Official PyTorch implementation of **Text-based Three-dimensional Geometric Person Retrieval** (*Engineering Applications of Artificial Intelligence*, vol. 171, art. 114224, 2026, doi: [10.1016/j.engappai.2026.114224](https://doi.org/10.1016/j.engappai.2026.114224)).
 
 ---
 
 ## Highlights
 - Pioneering integration of textual descriptions with synthesized 3D geometric pedestrian data for text-based person re-identification.
-- Geometry-aware 3D encoder cascading **Dynamic Graph Convolution (DGC)**, **Non-Local Spatial Context (NLSC)**, **Multi-Scale Geometric Feature (MSGF)** grouping ($k \in \{8, 16, 32\}$), and **Channel Refinement & Feature Fusion (CRFF)** via shared Squeeze-and-Excitation.
+- Geometry-aware 3D encoder cascading **Dynamic Graph Convolution (DGC)**, **Non-Local Spatial Context (NLSC)**, **Multi-Scale Geometric Feature (MSGF)** grouping ($k \in \lbrace 8, 16, 32 \rbrace$), and **Channel Refinement & Feature Fusion (CRFF)** via shared Squeeze-and-Excitation.
 - Training-only auxiliary single-view **ViT** branch and pairwise **Cross-Modal Encoder** that are removed at test time, enabling decoupled offline 3D gallery indexing and fast (~100 ms) online text-to-3D cosine similarity search.
 - Extensive benchmarks across **CUHK-PEDES-3D**, **ICFG-PEDES-3D**, and **RSTPReid-3D** under both parametric **HMR** and high-fidelity **PIFuHD** reconstruction tiers, including zero-shot cross-dataset transfer.
 
@@ -172,11 +172,13 @@ python train.py --image_backbone resnet50 --dummy --epochs 2
 ```bibtex
 @article{jiang2026text,
   title={Text-based three-dimensional geometric person retrieval},
-  author={Jiang, Fanzhi and Wang, Kun and Ren, Hao and Li, Yiming and Zhang, Lin and Hu, Yu and Xie, Xianghua and Yang, Shangming},
+  author={Jiang, Fanzhi and Wang, Kexin and Ren, Hanchi and Li, Yiming and Zhang, Liumei and Hu, Yuanjiao and Xie, Xianghua and Yang, Su},
   journal={Engineering Applications of Artificial Intelligence},
   volume={171},
   pages={114224},
-  year={2026}
+  year={2026},
+  publisher={Elsevier},
+  doi={10.1016/j.engappai.2026.114224}
 }
 ```
 
